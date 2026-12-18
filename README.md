@@ -1,291 +1,91 @@
-# 🚀 User-Friendly AutoML Program for Everyone
+# Auto-ML Service
 
-## 1. 🌟 Overview
+**Upload a table, get a model and a report.** A Streamlit app that detects the task (classification, regression or
+time series), then runs EDA, preprocessing, model search and SHAP explanations, and hands back an HTML report.
+No code.
 
-**🎬 Demo Video:**  
-[▶️ Watch on YouTube](https://youtu.be/rONjcUmTDWk)
+[Demo video](https://youtu.be/rONjcUmTDWk)
 
-This project is an **all-in-one AutoML platform** designed for everyone—from beginners to professional data scientists.  
-By simply uploading tabular data (CSV, Excel, etc.) through a web interface,  
-the platform automatically detects the task type (**Regression / Classification / Time Series**),  
-performs **EDA**, preprocessing, feature engineering, model selection/tuning, evaluation, and XAI-based interpretation—  
-**all in a single click, without any coding required.**
+<p align="center">
+  <img src="images/image-9.png" width="720" alt="Model leaderboard ranked by validation MSE"/>
+</p>
 
-- ✅ **Fully Automated:** End-to-end pipeline from preprocessing to modeling and reporting, triggered by data upload  
-- ✅ **User-Friendly:** Intuitive web UI built with Streamlit  
-- ✅ **Explainable:** Multiple model families, automated preprocessing, built-in SHAP and permutation-importance reports  
-- ✅ **Versatility:** Supports classification, regression, and time series forecasting  
+## Quickstart
 
----
-
-## 2. ✨ Key Features
-
-- **Fully Automated Machine Learning Pipeline**  
-  End-to-end automation: just upload your data and receive automatic exploratory data analysis (EDA), preprocessing, feature engineering, model selection and hyperparameter tuning, evaluation, and report generation.
-
-- **Multi-Task Support**  
-  - Regression
-  - Classification
-  - Time Series Forecasting  
-  Automatically detects the problem type and applies the matching pipeline.
-
-- **User-Friendly Web Interface**  
-  Built with Streamlit for an intuitive web UI—no coding skills required. Anyone can use it right away.
-
-- **Advanced Explainable AI (XAI) Tools**  
-  Includes SHAP, Permutation Importance, and more for model interpretation and transparency.
-
-- **Standard Tabular Algorithms**  
-  Supports LightGBM, XGBoost, RandomForest, Ridge, Lasso, and several time series models. Models and hyperparameters are automatically selected for best performance.
-
-- **Comprehensive Reporting & Download**  
-  Generates a complete HTML report including analysis, model performance, and key insights—ready to download and share.
-
----
-
-## 3. 🗂️ Project Structure
-
-```
-├── app.py                       # Main Streamlit web app
-├── requirements.txt             # Python package requirements
-├── README.md                    # Project overview and instructions
-├── automl/
-│   ├── init.py
-│   ├── io.py                    # Data loading and utility functions
-│   ├── detector.py              # Automatic problem type detection
-│   ├── regression/
-│   │   ├── eda.py
-│   │   ├── preprocessing.py
-│   │   ├── model_search.py
-│   │   ├── evaluation.py
-│   │   └── report.py
-│   ├── classification/
-│   │   ├── eda.py
-│   │   ├── preprocessing.py
-│   │   ├── model_search.py
-│   │   ├── evaluation.py
-│   │   └── report.py
-│   └── timeseries/
-│       ├── eda.py
-│       ├── preprocessing.py
-│       ├── model_search.py
-│       ├── evaluation.py
-│       └── report.py
-└── (Other data and report files)
+```bash
+git clone https://github.com/Shawn-Son/Auto-ML-Service.git && cd Auto-ML-Service
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-> For detailed explanations of each folder and file, see the following "Project Structure" section below.
+Open `http://localhost:8501`, upload a CSV or Parquet file, and pick the target column (plus the time column for
+time series). Sample datasets for each task are in `dataset/`: Titanic and `faults.csv` for classification, Ames
+Housing and body fat for regression, daily temperatures, ComEd hourly load and champagne sales for time series.
 
----
+## What happens after upload
 
-## 4. ⚙️ Tech Stack
+| Step | What it does |
+|---|---|
+| Task detection | Picks classification, regression or time series from the target and time columns |
+| EDA | Distributions, missing values, outliers, trend and seasonality; large files are sampled |
+| Preprocessing | Imputation, outlier handling, scaling, encoding; lag and rolling features for time series |
+| Model search | Tunes and cross-validates LightGBM, XGBoost, Random Forest, Gradient Boosting, Ridge, Lasso, ElasticNet and more, then ranks them on a leaderboard |
+| Explanations | SHAP and permutation importance for the best model |
+| Report | One downloadable HTML report with every step above |
 
-- **Python 3.8+**  
-- **Streamlit**: User-friendly web UI for interaction
-- **pandas, numpy**: Data processing and analysis
-- **scikit-learn**: Preprocessing, modeling, and hyperparameter tuning
-- **imblearn**: Class imbalance handling (SMOTE, etc.)
-- **lightgbm, xgboost**: High-performance machine learning algorithms
-- **statsmodels**: Time series analysis and statistical functions
-- **ydata-profiling**: Automated data profiling & EDA
-- **matplotlib, seaborn**: Data visualization
-- **shap**: Model interpretation & explainability (XAI)
+<details>
+<summary>Screenshots</summary>
 
----
+Upload and task detection
 
-## 5. 🚀 Installation & Getting Started
+![Upload](images/image.png)
 
-1. **Clone the repository**
-    ```bash
-    git clone https://github.com/Shawn-Son/Auto-ML-Service.git
-    cd Auto-ML-Service
-    ```
+EDA
 
-2. **(Optional) Create virtual environment & install dependencies**
-    ```bash
-    python -m venv venv
-    source venv/bin/activate  # (Windows: venv\Scripts\activate)
-    pip install -r requirements.txt
-    ```
+![EDA](images/image-1.png)
+![EDA](images/image-2.png)
+![EDA](images/image-3.png)
+![EDA](images/image-4.png)
+![EDA](images/image-5.png)
+![EDA](images/image-6.png)
+![EDA](images/image-7.png)
 
-3. **Run the Streamlit app**
-    ```bash
-    streamlit run app.py
-    ```
+Preprocessing log
 
-4. **Access the app in your browser**  
-   Open the prompted local address (e.g., `http://localhost:8501`) and start by uploading your data file.
+![Preprocessing](images/image-8.png)
 
----
+SHAP and feature importance
 
-## 6. 📋 How To Use
+![SHAP](images/image-10.png)
+![SHAP](images/image-11.png)
+![SHAP](images/image-12.png)
+![SHAP](images/image-13.png)
 
-1. **Upload your dataset (CSV or Parquet) via the web UI**
-2. **Select the target column (and time column for time series tasks)**
-3. **Review automated EDA results, then proceed through preprocessing, modeling, and report generation**
-4. **Download the comprehensive HTML analysis report for your records or presentations**
+Report download and an excerpt
 
+![Report](images/image-14.png)
+![Report](images/image-15.png)
+![Report](images/image-16.png)
 
-## 6.1. Sample Datasets Included
+</details>
 
-This repository includes several **real-world datasets** (see `dataset/` folder) for quick experimentation and demonstration:
+## Code layout
 
-dataset/
-├── classification/
-│     ├── faults.csv
-│     └── Titanic-Dataset.csv
-├── regression/
-│     ├── AmesHousing.csv
-│     └── bodyfat_missing.csv
-└── timeseries/
-├── 1_Daily_minimum_temperatures.csv
-├── COMED_hourly.csv
-└── monthly_champagne_sales.csv
+```
+app.py                Streamlit UI
+automl/detector.py    task detection
+automl/io.py          loading CSV / Parquet
+automl/{classification,regression,timeseries}/
+    eda.py  preprocessing.py  model_search.py  evaluation.py  report.py
+```
 
-- **Classification:** Use `faults.csv` or `Titanic-Dataset.csv` for binary/multiclass classification examples.
-- **Regression:** Try `AmesHousing.csv` (house price prediction) or `bodyfat_missing.csv` for regression tasks.
-- **Time Series:** Use `1_Daily_minimum_temperatures.csv`, `COMED_hourly.csv`, or `monthly_champagne_sales.csv` for time series forecasting.
+Each task has the same five modules, so adding a model means editing that task's `model_search.py`.
 
-You can directly upload these datasets through the web UI to explore the automated pipeline and see how the platform works on different problem types.
+## Limits
 
----
+- Tabular data only: no images, text or streaming.
+- Classical models only: no deep learning or specialised time-series models (LSTM, Prophet).
+- Above about 100,000 rows some EDA and search steps sample, and runs get slower.
+- Built for learning and fast prototyping, not for production decisions.
 
-## 7. 🔄 Automation Pipeline Details
-
-This project fully automates every essential step of the data science pipeline. Once a user uploads their data, the following processes run automatically:
-
-### • Automated EDA
-
-- Automatically visualizes and reports key statistics, including data distribution, missing values, outliers, and feature summaries.
-- Provides customized diagnostics for classification, regression, and time series tasks.
-
-### • Preprocessing & Feature Engineering
-
-- Handles missing values, detects and processes outliers, applies scaling and encoding—all with no manual intervention.
-- For time series data, automatically creates time-based features (lag, rolling mean, etc.).
-- Performs tailored feature engineering for categorical, numerical, and time series data types.
-
-### • Model Search & Leaderboard
-
-- Conducts automated hyperparameter tuning and performance evaluation across multiple algorithms (e.g., LightGBM, XGBoost, Ridge, Logistic Regression, etc.).
-- Provides a leaderboard with the best-performing models and key candidate models for transparent comparison.
-
-### • XAI & Reporting
-
-- Applies Explainable AI (XAI) techniques such as SHAP and Permutation Importance to visualize prediction results and feature influences.
-- Automatically generates a comprehensive HTML report, summarizing the full process, evaluation metrics, and key insights.
-
----
-
-## 8. 📊 Sample Output & Results
-
-- This project automates the entire data science workflow: from data upload and EDA to preprocessing, modeling, evaluation, explainability (XAI), and automated report generation.
-- Below are sample outputs and screenshots from a real execution of the application.
-
-### 1) End-to-End Analysis Workflow Example
-- Data upload (e.g., CSV or Parquet file)
-- Target/Time column selection and automatic task type detection
-- Automated EDA, including data distribution, outlier, and trend/seasonality visualization
-- Preprocessing (missing values, encoding, scaling, feature engineering) with auto-generated logs
-- Model search and leaderboard with cross-validation
-- Explainability: Feature importance and SHAP-based insights
-- Automated HTML report download
-
-### 2) Sample Report Screenshots
-
-**(1) Data Upload & Task Type Detection**
-- ![alt text](images/image.png)
-  - *Description: Shows the user interface for uploading files and selecting target/time columns.*
-
-**(2) EDA Visualizations**
-- ![alt text](images/image-1.png)
-- ![alt text](images/image-2.png)
-- ![alt text](images/image-3.png)
-- ![alt text](images/image-4.png)
-- ![alt text](images/image-5.png)
-- ![alt text](images/image-6.png)
-- ![alt text](images/image-7.png)
-  - *Description: Automated plots for target distribution, trend/seasonality, outlier detection, etc.*
-
-**(3) Preprocessing Logs**
-- ![alt text](images/image-8.png)
-  - *Description: Shows log messages and data preview after automated preprocessing.*
-
-**(4) Model Leaderboard**
-- ![alt text](images/image-9.png)
-  - *Description: Displays ranked models with metrics and best hyperparameters.*
-
-**(5) Explainability (Feature Importance & SHAP)**
-- ![alt text](images/image-10.png)
-- ![alt text](images/image-11.png)
-- ![alt text](images/image-12.png)
-- ![alt text](images/image-13.png)
-  - *Description: Visualizes feature impact on predictions using SHAP.*
-
-**(6) Report Download**
-- ![alt text](images/image-14.png)
-  - *Description: Interface for downloading the generated HTML report.*
-
-**(7) Example Excerpt from HTML Report**
-- ![alt text](images/image-15.png)
-- ![alt text](images/image-16.png)
-  - *Description: Excerpt from the auto-generated report, including performance metrics, plots, and XAI explanations.*
-
----
-
-## 9. Highlights
-
-- **End-to-end AutoML pipeline.** From data upload through EDA, preprocessing, feature engineering, model search/tuning, evaluation, and an explainability (SHAP) report — driven from a single Streamlit UI with no coding required.
-- **Multi-task.** Automatically detects and handles classification, regression, and time-series forecasting.
-- **Robust data handling.** Missing values, outliers, categorical/numerical features, and time formats are processed automatically, with sampling fallbacks for large files.
-- **Built-in explainability.** SHAP and permutation importance are generated automatically and bundled into a downloadable HTML report.
-- **Modular codebase.** The `automl/` package is split by task type (`classification/`, `regression/`, `timeseries/`) with separate `eda`, `preprocessing`, `model_search`, `evaluation`, and `report` modules.
-
-## 10. 🤝 Contributing
-
-- Everyone is welcome to contribute to this project!
-- All forms of contribution are appreciated, including bug reports, feature suggestions, documentation, and code improvements.
-- Please open an [Issue](https://github.com/Shawn-Son/Auto-ML-Service/issues) to discuss any ideas or problems before submitting a PR.
-- When submitting a Pull Request, include a brief explanation of your changes and, if possible, add tests.
-- Please follow the code style and structure as closely as possible, and update documentation or comments as needed.
-
----
-
-## 11. ❓ Frequently Asked Questions (FAQ)
-
-**Q. Do I need a Python environment to use this project?**  
-A. Yes, this AutoML platform requires Python (>=3.8). All dependencies are listed in `requirements.txt`.
-
-**Q. Can I use it for non-time-series datasets?**  
-A. Absolutely! The tool supports classification, regression, and time-series forecasting.
-
-**Q. Can I upload large datasets through the web interface?**  
-A. For very large datasets (e.g., over 100,000 rows), some EDA steps will use sampling to improve speed and stability.
-
-**Q. Can I add my own models or customize hyperparameters?**  
-A. Yes, the modular codebase allows easy extension—just edit the relevant scripts to add models or change pipelines.
-
----
-
-## 12. 📜 License
-
-- This project is licensed under the [MIT License](./LICENSE).
-- You are free to use, modify, and distribute this software for both commercial and non-commercial purposes.
-- Please review the full license terms in the LICENSE file.
-
----
-
-## 13. ⚠️ Limitations & Disclaimer
-
-- **Scope:**  
-  This AutoML platform is optimized for **tabular (structured) data**. It is not designed for image, text (NLP), or raw unstructured data.
-- **Large Datasets:**  
-  For very large files (over 100,000 rows), certain EDA and model search steps may use sampling or be slower depending on your hardware.
-- **Real-Time & Streaming:**  
-  The system is intended for **batch/analysis workflows**, not for real-time or streaming inference.
-- **Model Coverage:**  
-  This platform covers major algorithms for classification, regression, and time series, but does **not** include deep learning or specialized time series architectures (e.g., LSTM, Prophet).
-- **Custom Extensions:**  
-  If you need more advanced model types or integrations, the codebase is modular for your own extension.
-- **Disclaimer:**  
-  This software is provided as-is for learning and rapid prototyping; for high-stakes or production deployments, further validation and security reviews are advised. 
+MIT License.
